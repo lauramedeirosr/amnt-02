@@ -402,7 +402,9 @@
      10) CURSOR customizado — efeito no mouse
      ================================================================= */
   (function () {
-    if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    // Respeita "reduzir movimento": não esconde o cursor nativo (senão a
+    // pessoa ficaria sem cursor nenhum, já que a bolinha some no reduce-motion).
+    if (REDUZIDO || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
     var dot  = document.getElementById('cursorDot');
     var ring = document.getElementById('cursorRing');
     if (!dot || !ring) return;
