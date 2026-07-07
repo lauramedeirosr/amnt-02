@@ -478,7 +478,7 @@
       var flag = btn.querySelector('.lang-flag');
       var txt  = btn.querySelector('.lang-txt');
       if (flag && flag.tagName === 'IMG') {
-        flag.src = en ? 'https://flagcdn.com/gb.svg' : 'https://flagcdn.com/br.svg';
+        flag.src = en ? 'https://flagcdn.com/us.svg' : 'https://flagcdn.com/br.svg';
       }
       if (txt) txt.textContent = en ? 'EN' : 'PT';
 
