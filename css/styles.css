@@ -200,7 +200,7 @@ nav .wrap {
   position:fixed; inset:76px 0 0; z-index:99;
   background:rgba(255,255,255,.98); backdrop-filter:blur(16px);
   display:flex; flex-direction:column; align-items:center;
-  justify-content:center; gap:32px;
+  justify-content:center; gap:44px;
   opacity:0; pointer-events:none;
   transform:translateY(-16px);
   transition:.35s cubic-bezier(.16,1,.3,1);
@@ -445,6 +445,14 @@ section { padding:120px 0; }
 }
 .founder-card .fname { font-size:18px; font-weight:700; letter-spacing:-.01em; }
 .founder-card .frole { font-size:13px; color:var(--muted); margin-top:2px; }
+.founder-card .fsocial {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:34px; height:34px; margin-top:10px;
+  color:var(--muted); border:1.5px solid var(--line); border-radius:50%;
+  transition:color .2s, border-color .2s, transform .2s;
+}
+.founder-card .fsocial:hover { color:var(--blue); border-color:var(--blue); transform:translateY(-2px); }
+.founder-card .fsocial svg { width:18px; height:18px; }
 
 .mvv-list { display:flex; flex-direction:column; gap:24px; }
 .mvv-card {
