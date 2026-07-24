@@ -424,7 +424,7 @@
     })();
 
     // efeito ATIVO só nestas seções
-    ['header.hero', '.showreel', '#portfolio'].forEach(function (sel) {
+    ['header.hero', '.showreel', '#portfolio', '.pf-work'].forEach(function (sel) {
       var zone = document.querySelector(sel);
       if (!zone) return;
       zone.addEventListener('mouseenter', function () { document.body.classList.add('cursor-active'); });
@@ -495,24 +495,6 @@
     btn.addEventListener('click', function () { en = !en; apply(); });
   })();
 
-  /* =================================================================
-     13) FORMULÁRIO DE ORÇAMENTO -> WhatsApp
-     ================================================================= */
-  (function () {
-    var form = document.getElementById('quoteForm');
-    if (!form) return;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var d = new FormData(form);
-      var msg = 'Olá! Gostaria de um orçamento.\n\n'
-        + 'Nome: ' + (d.get('nome') || '') + '\n'
-        + 'Cidade: ' + (d.get('cidade') || '') + '\n'
-        + 'Tipo de evento: ' + (d.get('tipo') || '') + '\n'
-        + 'Data: ' + (d.get('data') || '') + '\n'
-        + 'Sobre: ' + (d.get('msg') || '');
-      window.open('https://wa.me/5511920660484?text=' + encodeURIComponent(msg), '_blank');
-    });
-  })();
 
   /* Dispara o preloader assim que a página carrega */
   if (document.readyState === 'complete') runPreloader();

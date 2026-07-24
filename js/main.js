@@ -125,7 +125,10 @@ document.querySelectorAll('.stats-grid').forEach(el => statsObs.observe(el));
     items = [...document.querySelectorAll('[data-lb]')];
     items.forEach((el, i) => {
       el.style.cursor = 'zoom-in';
-      el.addEventListener('click', e => { e.preventDefault(); open(i); });
+      el.addEventListener('click', e => {
+        if (e.target.closest('.mv-caselink')) return; // deixa o link "Ver case" navegar normalmente
+        e.preventDefault(); open(i);
+      });
     });
   }
 
@@ -252,7 +255,7 @@ if (btt) {
     videos.forEach(v => {
       if (v.dataset && v.dataset.lazyVideo === '1') io.observe(v);
     });
-  } 
+  }
 })();
 
 
