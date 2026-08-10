@@ -83,15 +83,31 @@ img { display:block; }
 
 /* Buttons */
 .btn {
-  display:inline-flex; align-items:center; gap:11px;
-  padding:15px 28px; font-family:var(--disp);
-  font-size:12px; font-weight:700; letter-spacing:.06em;
+  display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  padding:16px 34px; min-height:56px; font-family:var(--disp);
+  font-size:12px; font-weight:700; letter-spacing:.08em;
   text-transform:uppercase; border:1.5px solid var(--ink);
-  transition:.25s; cursor:pointer; background:none;
+  border-radius:999px; background:none; cursor:pointer;
+  box-shadow:0 16px 40px rgba(1,16,48,.08), 0 6px 16px rgba(1,16,48,.05);
+  transition:transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.btn.fill  { background:var(--blue); color:#fff; border-color:var(--blue); }
-.btn.fill:hover  { background:var(--ink); border-color:var(--ink); }
-.btn.line:hover  { background:var(--ink); color:var(--bg); }
+.btn:hover {
+  transform:translateY(-1px);
+  box-shadow:0 20px 44px rgba(1,16,48,.12), 0 8px 18px rgba(1,16,48,.08);
+}
+.btn.fill  {
+  background:linear-gradient(135deg, var(--blue), #0d5bff);
+  color:#fff; border-color:transparent;
+}
+.btn.fill:hover  {
+  background:linear-gradient(135deg, #0a49d6, #0b396c);
+}
+.btn.line {
+  background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.45);
+}
+.btn.line:hover  {
+  background:rgba(255,255,255,.16); color:#fff;
+}
 .btn.fill-w { background:#fff; color:var(--ink); border-color:#fff; }
 .btn.fill-w:hover { background:transparent; color:#fff; }
 .btn.line-w { border-color:rgba(255,255,255,.5); color:#fff; background:rgba(10,10,15,.35); backdrop-filter:blur(6px); }
