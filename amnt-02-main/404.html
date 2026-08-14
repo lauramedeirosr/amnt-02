@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada · Amenity Creative</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="img/brand/symbol-blue.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;0,800&display=swap" rel="stylesheet">
+  <style>
+    :root{ --blue:#0000FF; --ink:#0A0A0F; }
+    *{ margin:0; box-sizing:border-box; }
+    body{ font-family:"DM Sans",system-ui,sans-serif; background:var(--ink); color:#fff;
+          min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center;
+          padding:24px; overflow:hidden; position:relative; }
+    body::before{ content:""; position:absolute; inset:0;
+      background:radial-gradient(ellipse 50% 50% at 50% 40%, rgba(0,0,255,.22), transparent 65%); }
+    .wrap{ position:relative; z-index:1; max-width:560px; }
+    .code{ font-size:clamp(90px,22vw,190px); font-weight:800; line-height:1; letter-spacing:-.05em;
+           color:var(--blue); text-shadow:0 0 60px rgba(0,0,255,.5); }
+    h1{ font-size:clamp(24px,4vw,34px); font-weight:800; letter-spacing:-.02em; margin:8px 0 14px; }
+    p{ color:rgba(255,255,255,.6); font-size:16px; line-height:1.6; margin-bottom:32px; }
+    .btn{ display:inline-flex; align-items:center; gap:10px; padding:15px 30px; background:var(--blue);
+          color:#fff; text-decoration:none; font-weight:700; font-size:13px; letter-spacing:.06em;
+          text-transform:uppercase; border-radius:12px; transition:.25s; }
+    .btn:hover{ background:#fff; color:var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="code">404</div>
+    <h1>Página não encontrada</h1>
+    <p>O link pode ter mudado ou a página não existe mais. Vamos te levar de volta para o começo.</p>
+    <a href="/" class="btn">Voltar ao início</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amenity Creative — Portfólio</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Portfólio da Amenity Creative: coberturas audiovisuais para eventos corporativos, lançamentos e conteúdo para redes em São Paulo.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0000FF">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amenity Creative — Portfólio">
+  <meta property="og:description" content="Eventos que viraram imagem. Veja nossos cases audiovisuais.">
+  <meta property="og:image" content="https://amenitycreative.com.br/img/fotos/conf3d-01.webp">
+  <meta property="og:site_name" content="Amenity Creative">
+
+  <link rel="icon" type="image/png" href="../img/brand/symbol-blue.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/anim.css">
+  <link rel="stylesheet" href="../css/hero-film.css">
+</head>
+<body>
+
+  <!-- CURSOR customizado (diagonal/anel) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- SPINE — linha/progresso que percorre a página -->
+  <div class="spine" id="spine" aria-hidden="true">
+    <div class="spine-line"><i class="spine-fill" id="spineFill"></i></div>
+    <div class="spine-mark" id="spineMark">
+      <svg class="compass" viewBox="0 0 100 100" fill="none" stroke="var(--blue)" stroke-width="9"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path class="cmp cmp-n" d="M33 40 L50 24 L67 40"/>
+        <path class="cmp cmp-e" d="M60 33 L76 50 L60 67"/>
+        <path class="cmp cmp-s" d="M33 60 L50 76 L67 60"/>
+        <path class="cmp cmp-w" d="M40 33 L24 50 L40 67"/>
+      </svg>
+    </div>
+    <span class="spine-pct" id="spinePct">00</span>
+  </div>
+
+  <!-- NAV -->
+  <nav id="nav" class="dark-nav">
+    <div class="wrap">
+      <a href="../index.html" class="brand">
+        <svg class="compass" viewBox="0 0 100 100" fill="none" stroke="var(--blue)" stroke-width="8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="cmp cmp-n" d="M33 40 L50 24 L67 40"/>
+          <path class="cmp cmp-e" d="M60 33 L76 50 L60 67"/>
+          <path class="cmp cmp-s" d="M33 60 L50 76 L67 60"/>
+          <path class="cmp cmp-w" d="M40 33 L24 50 L40 67"/>
+        </svg>
+      </a>
+      <a href="https://tally.so/r/Gx4j22" target="_blank" rel="noopener" class="ncta" data-en="Get a proposal">Solicitar proposta</a>
+      <button class="lang-toggle" id="langToggle" aria-label="Trocar idioma" type="button"><img class="lang-flag" src="https://flagcdn.com/br.svg" alt="" width="22" height="16"><span class="lang-txt">PT</span></button>
+      <button class="hbg" id="hbg" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mob" id="mob">
+    <a href="../index.html#sobre" data-en="About">Sobre</a>
+    <a href="../index.html#servicos" data-en="Services">Serviços</a>
+    <a href="../index.html#metodo" data-en="Method">Método</a>
+    <a href="../index.html#faq" data-en="FAQ">FAQ</a>
+    <a href="portfolio.html" class="porto-hl" data-en="Portfolio">Portfólio</a>
+    <a href="https://tally.so/r/Gx4j22" target="_blank" rel="noopener" class="mob-cta" data-en="Get a proposal">Solicitar proposta</a>
+  </div>
+
+  <!-- HERO / cabeçalho do portfólio -->
+  <header class="pf-head">
+    <div class="wrap">
+      <div class="et">
+        <span class="ln"></span>
+        <span class="label" data-en="Portfolio · São Paulo">Portfólio · São Paulo</span>
+      </div>
+      <h1 data-en-html="Events that<br>became <span class='it'>imagery.</span>">Eventos que<br>viraram <span class="it">imagem.</span></h1>
+      <p class="sub" data-en="Audiovisual coverage for corporate events, launches and content for social media.">Coberturas audiovisuais para eventos corporativos, lançamentos e conteúdo para redes.</p>
+    </div>
+  </header>
+
+  <!-- TRABALHOS — busca + filtros + grid (tema dark contínuo) -->
+  <section class="pf-work">
+    <div class="wrap">
+
+      <div class="pf-toolbar">
+        <div class="pf-search">
+          <svg class="pf-search-ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke-width="1.8"/><path d="M20 20l-3.2-3.2" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="pfSearch" type="search" placeholder="Buscar cliente, evento ou categoria…" autocomplete="off" aria-label="Buscar projetos">
+        </div>
+        <div class="flt" id="pfFilters">
+          <button data-f="all" class="a" data-en="All">Todos <i class="flt-n">16</i></button>
+          <button data-f="corp" data-en="Corporate">Corporativo <i class="flt-n">6</i></button>
+          <button data-f="cob" data-en="Coverage">Cobertura <i class="flt-n">5</i></button>
+          <button data-f="mobile" data-en="Mobile">Mobile <i class="flt-n">3</i></button>
+          <button data-f="vid" data-en="Video">Vídeo <i class="flt-n">2</i></button>
+        </div>
+      </div>
+
+      <p class="pf-count" id="pfCount"></p>
+
+      <div class="pgrid" id="pfGrid">
+        <a href="cliente-edio.html" class="pcard" data-c="corp"><div class="pcard-photo"><img src="../img/fotos/posters/ceo-wiseup-poster.webp" alt="Edio"></div><div class="pcard-info"><span class="pc-cat">Corporativo</span><span class="pc-name">Edio · CEO Wise Up</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-corah-roberta-cora.html" class="pcard" data-c="cob"><div class="pcard-photo"><img src="../img/fotos/posters/teser-corah-poster.webp" alt="Corah"></div><div class="pcard-info"><span class="pc-cat">Lançamento</span><span class="pc-name">Corah · Roberta Corá</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-firma.html" class="pcard" data-c="corp"><div class="pcard-photo"><img src="../img/fotos/firma01.webp" alt="Firma"></div><div class="pcard-info"><span class="pc-cat">Corporativo</span><span class="pc-name">Firma</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-law-racing-cup.html" class="pcard" data-c="vid"><div class="pcard-photo"><img src="../img/fotos/posters/aldeia01-poster.webp" alt="Law Racing Cup"></div><div class="pcard-info"><span class="pc-cat">Vídeo</span><span class="pc-name">Law Racing Cup</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-cadu-pereira.html" class="pcard" data-c="corp"><div class="pcard-photo"><img src="../img/fotos/cadu10.webp" alt="Cadu Pereira"></div><div class="pcard-info"><span class="pc-cat">Corporativo</span><span class="pc-name">Cadu Pereira</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-andre-portugues.html" class="pcard" data-c="corp"><div class="pcard-photo"><img src="../img/fotos/andrept-01.webp" alt="André Português"></div><div class="pcard-info"><span class="pc-cat">Gestão Pública</span><span class="pc-name">André Português</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-doutores-ciosp-2026.html" class="pcard" data-c="mobile"><div class="pcard-photo"><img src="../img/fotos/posters/doutores01-poster.webp" alt="Doutores CIOSP"></div><div class="pcard-info"><span class="pc-cat">Mobile</span><span class="pc-name">Doutores CIOSP 2026</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-luciano-maffia.html" class="pcard" data-c="mobile"><div class="pcard-photo"><img src="../img/fotos/posters/colgate-poster.webp" alt="Luciano Maffia"></div><div class="pcard-info"><span class="pc-cat">Mobile</span><span class="pc-name">Luciano Maffia · Motivarte / Colgate</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-nitrox-buffet.html" class="pcard" data-c="cob"><div class="pcard-photo"><img src="../img/fotos/nitrox01.webp" alt="Nitrox Buffet"></div><div class="pcard-info"><span class="pc-cat">Cobertura</span><span class="pc-name">Evento Nitrox · Buffet Lá na Cozinha</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-cecilia-giordano.html" class="pcard" data-c="corp"><div class="pcard-photo"><img src="../img/fotos/cecilia-01.webp" alt="Celicia Giordano"></div><div class="pcard-info"><span class="pc-cat">Arquiteta</span><span class="pc-name">Celicia Giordano</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-morada.html" class="pcard" data-c="corp"><div class="pcard-photo"><img src="../img/fotos/posters/morada-poster.webp" alt="Morada · Vira Brasil"></div><div class="pcard-info"><span class="pc-cat">Corporativo</span><span class="pc-name">Morada · Vira Brasil</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-lagoinha.html" class="pcard" data-c="cob"><div class="pcard-photo"><img src="../img/fotos/conf3d-01.webp" alt="Lagoinha · Conferência 3D"></div><div class="pcard-info"><span class="pc-cat">Conferência</span><span class="pc-name">Lagoinha · Conferência 3D</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-renno.html" class="pcard" data-c="cob"><div class="pcard-photo"><img src="../img/fotos/posters/renno14-poster.webp" alt="Rennó 14"></div><div class="pcard-info"><span class="pc-cat">Lançamento</span><span class="pc-name">Rennó 14</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-tirulipa.html" class="pcard" data-c="cob"><div class="pcard-photo"><img src="../img/fotos/posters/tirulipa-poster.webp" alt="Tirulipa"></div><div class="pcard-info"><span class="pc-cat">Conferência</span><span class="pc-name">Tirulipa</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-mileide-mihaile.html" class="pcard" data-c="mobile"><div class="pcard-photo"><img src="../img/fotos/IMG_5525.webp" alt="Mileide Mihaile" style="object-position:center 18%"></div><div class="pcard-info"><span class="pc-cat">Influencer</span><span class="pc-name">Mileide Mihaile</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+        <a href="cliente-after-revista.html" class="pcard" data-c="vid"><div class="pcard-photo"><img src="../img/fotos/posters/after-revista-poster.webp" alt="After Revista"></div><div class="pcard-info"><span class="pc-cat">Conteúdo</span><span class="pc-name">After Revista</span></div><span class="pcard-arrow"><svg viewBox="0 0 16 16"><path stroke-width="1.5" d="M3 13L13 3M13 3H6M13 3v7"/></svg></span></a>
+      </div>
+
+      <div class="pf-empty" id="pfEmpty" hidden>
+        <p data-en="No projects found.">Nenhum projeto encontrado.</p>
+        <button type="button" id="pfReset" class="btn line-w" data-en="Clear search">Limpar busca</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap">
+      <h2 data-en-html="Want to turn your event<br><span class='it-bd'>into imagery?</span>">Quer transformar seu evento<br><span class="it-bd">em imagem?</span></h2>
+      <p data-en="Browse our cases and request a proposal.">Navegue pelos nossos cases e peça uma proposta.</p>
+      <a href="https://tally.so/r/Gx4j22" target="_blank" rel="noopener" class="btn fill" data-en="Get a proposal">Solicitar proposta</a>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand" style="margin-bottom:14px;display:inline-flex">
+            <svg class="compass" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="cmp cmp-n" d="M33 40 L50 24 L67 40"/>
+              <path class="cmp cmp-e" d="M60 33 L76 50 L60 67"/>
+              <path class="cmp cmp-s" d="M33 60 L50 76 L67 60"/>
+              <path class="cmp cmp-w" d="M40 33 L24 50 L40 67"/>
+            </svg>
+            <span class="b-text" style="color:#fff">amenity <em>creative</em></span>
+          </a>
+          <p data-en="Full-service marketing agency and audiovisual production studio. We operate at the intersection of strategic creativity and flawless execution.">Agência de marketing full-service e produtora audiovisual. Operamos na intersecção entre criatividade estratégica e execução impecável.</p>
+          <p style="margin-top:10px;font-size:12px;color:#555a68" data-en="São Paulo · Brazil">São Paulo · Brasil</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-en="Navigation">Navegação</h4>
+          <a href="../index.html#sobre" data-en="About us">Sobre nós</a>
+          <a href="../index.html#servicos" data-en="Services">Serviços</a>
+          <a href="../index.html#metodo" data-en="Method">Método</a>
+          <a href="portfolio.html" data-en="Portfolio">Portfólio</a>
+          <a href="../index.html#contato" data-en="Contact">Contato</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-en="Contact">Contato</h4>
+          <a href="https://wa.me/5511920660484?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20or%C3%A7amento" target="_blank" rel="noopener">(11) 92066-0484</a>
+          <a href="mailto:amenitycreative@gmail.com">amenitycreative@gmail.com</a>
+          <a href="https://instagram.com/amenity.creative" target="_blank" rel="noopener">@amenity.creative</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-en="© 2026 Amenity Creative. All rights reserved.">© 2026 Amenity Creative. Todos os direitos reservados.</span>
+        <span class="copy-note" data-en="All content produced by Amenity Creative is protected by copyright. Reproduction prohibited without prior authorization.">Todo o conteúdo produzido pela Amenity Creative está protegido por direitos autorais. Reprodução proibida sem autorização prévia.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra de ação fixa (mobile) -->
+  <div class="mobile-bar">
+    <a href="https://tally.so/r/Gx4j22" target="_blank" rel="noopener" class="mbar-btn mbar-quote" data-en="Request a quote">Solicitar orçamento</a>
+  </div>
+
+  <!-- Botão voltar ao topo -->
+  <button class="btt" id="btt" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 18 18"><path stroke-width="1.8" d="M9 14V4M4 9l5-5 5 5"/></svg>
+  </button>
+
+  <!-- Bibliotecas de animação (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/anim.js"></script>
+  <script src="../js/portfolio.js"></script>
+</body>
+</html>
