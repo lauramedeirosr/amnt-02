@@ -64,6 +64,33 @@ def main():
             key = os.path.relpath(path, args.dir).replace('\\', '/')
             mapping[key] = center
 
+    # optionally generate cropped face-centered images
+    if args.crop:
+        out_dir = os.path.join(args.dir, args.crop_dir)
+        os.makedirs(out_dir, exist_ok=True)
+        for rel, center in mapping.items():
+            src_path = os.path.join(args.dir, rel)
+            if center is None:
+                continue
+            try:
+                import numpy as np
+                img_arr = np_from_file(src_path)
+                img = cv2.imdecode(img_arr, cv2.IMREAD_COLOR)
+                h, w = img.shape[:2]
+                cx = int(center[0] * w)
+                cy = int(center[1] * h)
+                side = min(w, h)
+                left = max(0, min(w - side, cx - side // 2))
+                top = max(0, min(h - side, cy - side // 2))
+                crop = img[top:top + side, left:left + side]
+                out_name = os.path.splitext(os.path.basename(rel))[0] + '-face.webp'
+                out_path = os.path.join(out_dir, out_name)
+                # write as webp
+                cv2.imwrite(out_path, crop)
+                print('Wrote crop', out_path)
+            except Exception as e:
+                print('crop error', rel, e)
+
     # write mapping relative to the images folder base name
     with open(args.out, 'w', encoding='utf-8') as f:
         json.dump(mapping, f, indent=2, ensure_ascii=False)

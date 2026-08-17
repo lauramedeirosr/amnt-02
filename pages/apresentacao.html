@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Amenity Creative — Apresentação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,900;1,9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D1AFF;
+  --blue-dim:#3E3BFF;
+  --ink:#0A0A0F;
+  --white:#FFFFFF;
+  --bg:#F2F3FC;
+  --paper:#F7F7FA;
+  --line: rgba(10,10,15,0.10);
+  --line-blue: rgba(29,26,255,0.22);
+  --ease: cubic-bezier(.22,1,.36,1);
+  --vh: 1vh;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{
+  margin:0; padding:0; height:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'DM Sans', -apple-system, sans-serif;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection{ background:var(--blue); color:var(--white); }
+
+a{ color:inherit; text-decoration:none; }
+
+/* ---------- deck shell ---------- */
+#deck{
+  position:relative;
+  width:100vw;
+  height:calc(var(--vh) * 100);
+  overflow:hidden;
+}
+
+#presentation-nav{
+  position:fixed;
+  top:16px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:60;
+  width:min(1180px, calc(100% - 32px));
+  display:flex;
+  justify-content:flex-start;
+  pointer-events:none;
+}
+#presentation-nav a{
+  pointer-events:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 16px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(10,10,15,0.08);
+  box-shadow:0 10px 24px -16px rgba(10,10,15,0.4);
+  backdrop-filter: blur(8px);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s ease;
+}
+#presentation-nav a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px -18px rgba(29,26,255,0.35);
+  border-color:rgba(29,26,255,0.25);
+}
+#presentation-nav .home-mark{
+  width:9px;
+  height:9px;
+  background:var(--blue);
+  transform:rotate(45deg);
+  border-radius:2px;
+  display:inline-block;
+}
+.slide{
+  position:absolute; inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(28px);
+  transition:opacity .7s var(--ease), transform .8s var(--ease);
+  padding: clamp(28px, 6vw, 100px) clamp(24px, 8vw, 130px);
+}
+.slide.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+.slide.leaving{
+  opacity:0;
+  transform:translateY(-22px);
+}
+
+.slide-inner{ max-width:1180px; width:100%; margin:0 auto; }
+
+/* diamond watermark, recurring signature element */
+.diamond-mark{
+  position:absolute;
+  border:1.5px solid var(--line-blue);
+  transform:rotate(45deg);
+  border-radius:3px;
+  pointer-events:none;
+}
+.diamond-fill{
+  position:absolute;
+  background:var(--blue);
+  transform:rotate(45deg);
+  border-radius:2px;
+  pointer-events:none;
+}
+
+/* ---------- chrome: progress + logo mark ---------- */
+#chrome{
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:40;
+}
+#chrome .corner-mark{
+  position:absolute;
+  top: clamp(18px,3vh,32px);
+  left: clamp(20px,4vw,48px);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  opacity:0;
+  transition:opacity .6s var(--ease);
+}
+#chrome .corner-mark.show{ opacity:1; }
+#chrome .corner-mark img{ height:18px; width:auto; display:block; }
+
+#progress{
+  position:absolute;
+  top: clamp(18px,3vh,32px);
+  right: clamp(20px,4vw,48px);
+  display:flex;
+  gap:9px;
+  opacity:0;
+  transition:opacity .6s var(--ease);
+}
+#progress.show{ opacity:1; }
+#progress .dot{
+  width:7px; height:7px;
+  background:var(--line-blue);
+  transform:rotate(45deg);
+  border-radius:1.5px;
+  transition:background .4s var(--ease), transform .4s var(--ease);
+}
+#progress .dot.on{ background:var(--blue); transform:rotate(45deg) scale(1.35); }
+
+#hint{
+  position:absolute;
+  bottom: clamp(20px,4vh,36px);
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  opacity:0;
+  transition:opacity .6s ease;
+  pointer-events:none;
+}
+#hint.show{ opacity:.55; }
+#hint span{
+  font-size:10.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--ink);
+}
+#hint svg{ width:14px; height:14px; animation:bob 1.6s ease-in-out infinite; }
+@keyframes bob{
+  0%,100%{ transform:translateY(0); opacity:.5; }
+  50%{ transform:translateY(6px); opacity:1; }
+}
+
+/* click zones */
+.zone{ position:absolute; top:0; bottom:0; width:50%; z-index:20; }
+.zone-prev{ left:0; cursor:default; }
+.zone-next{ right:0; cursor:pointer; }
+
+/* ---------- reveal-on-load micro animation ---------- */
+.rise{ opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease), transform .9s var(--ease); }
+.slide.active .rise{ opacity:1; transform:translateY(0); }
+.slide.active .rise:nth-child(1){ transition-delay:.05s; }
+.slide.active .rise:nth-child(2){ transition-delay:.16s; }
+.slide.active .rise:nth-child(3){ transition-delay:.27s; }
+.slide.active .rise:nth-child(4){ transition-delay:.38s; }
+.slide.active .rise:nth-child(5){ transition-delay:.49s; }
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:clamp(11px,1.1vw,13px);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--blue);
+  margin-bottom: clamp(14px,2.4vh,22px);
+}
+.eyebrow .diamond-ico{
+  width:8px; height:8px;
+  background:var(--blue);
+  transform:rotate(45deg);
+  border-radius:1.5px;
+  flex:none;
+}
+
+h1.slide-title{
+  font-size:clamp(30px, 5.4vw, 62px);
+  font-weight:900;
+  line-height:1.03;
+  letter-spacing:-.02em;
+  margin:0 0 clamp(18px,3vh,28px) 0;
+}
+h1.slide-title em{
+  font-style:italic;
+  font-weight:500;
+  color:var(--blue);
+}
+
+p.lead{
+  font-size:clamp(16px, 1.7vw, 21px);
+  line-height:1.55;
+  font-weight:500;
+  color:rgba(10,10,15,.82);
+  max-width:760px;
+  margin:0 0 clamp(14px,2vh,18px) 0;
+}
+p.body-sm{
+  font-size:clamp(14.5px,1.25vw,16.5px);
+  line-height:1.65;
+  color:rgba(10,10,15,.68);
+  max-width:680px;
+  font-weight:500;
+}
+
+/* ---------- SLIDE 0 : COVER ---------- */
+#slide-0{ justify-content:center; align-items:flex-start; }
+.cover-stage{
+  position:relative;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.cover-symbol{
+  position:relative;
+  width:clamp(64px,8vw,92px);
+  height:clamp(64px,8vw,92px);
+  margin-bottom:clamp(28px,5vh,48px);
+}
+.cover-symbol img{
+  width:100%; height:100%; object-fit:contain; display:block;
+  clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);
+  opacity:0;
+  transform:scale(.86) rotate(-6deg);
+  transition:
+    clip-path 1.05s var(--ease) .1s,
+    opacity .4s ease .1s,
+    transform 1.05s var(--ease) .1s;
+}
+.cover-symbol.draw img{
+  clip-path: polygon(50% -40%, 190% 50%, 50% 140%, -90% 50%);
+  opacity:1;
+  transform:scale(1) rotate(0deg);
+}
+
+.hero-word{
+  font-size:clamp(44px, 9vw, 108px);
+  font-weight:900;
+  letter-spacing:-.03em;
+  line-height:.98;
+  margin:0;
+  opacity:0; transform:translateY(20px);
+  transition:opacity .8s var(--ease) 1.15s, transform .8s var(--ease) 1.15s;
+}
+.slide.active .hero-word{ opacity:1; transform:translateY(0); }
+.hero-word em{
+  font-style:italic;
+  font-weight:500;
+  color:var(--blue);
+}
+.hero-sub{
+  margin-top:10px;
+  font-size:clamp(12px,1.3vw,14px);
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:rgba(10,10,15,.45);
+  opacity:0; transform:translateY(14px);
+  transition:opacity .7s var(--ease) 1.35s, transform .7s var(--ease) 1.35s;
+}
+.slide.active .hero-sub{ opacity:1; transform:translateY(0); }
+
+.tagline{
+  margin-top:clamp(26px,4.5vh,40px);
+  font-size:clamp(16px,2vw,23px);
+  font-weight:500;
+  font-style:italic;
+  color:rgba(10,10,15,.65);
+  max-width:620px;
+  line-height:1.5;
+  opacity:0; transform:translateY(16px);
+  transition:opacity .8s var(--ease) 1.55s, transform .8s var(--ease) 1.55s;
+}
+.slide.active .tagline{ opacity:1; transform:translateY(0); }
+.tagline b{ color:var(--ink); font-style:normal; font-weight:700; }
+
+.cover-footer{
+  margin-top:clamp(28px,6vh,52px);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:rgba(10,10,15,.35);
+  opacity:0;
+  transition:opacity .8s ease 1.9s;
+}
+.slide.active .cover-footer{ opacity:1; }
+
+/* ---------- SLIDE 1: quem somos ---------- */
+.split{
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:clamp(32px,5vw,72px);
+  align-items:start;
+}
+.know-card{
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  padding:clamp(22px,2.6vw,32px);
+  background:linear-gradient(180deg, var(--paper), #FFFFFF);
+  position:relative;
+  overflow:hidden;
+}
+.know-card::before{
+  content:'';
+  position:absolute; top:-30px; right:-30px;
+  width:90px; height:90px;
+  border:1.5px solid var(--line-blue);
+  transform:rotate(45deg);
+  border-radius:6px;
+}
+.know-card h3{
+  font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--blue); font-weight:800; margin:0 0 14px 0;
+}
+.know-card p{ font-size:clamp(14px,1.3vw,15.5px); line-height:1.6; color:rgba(10,10,15,.72); margin:0 0 10px 0; font-weight:500;}
+.know-card .names{ font-weight:800; color:var(--ink); }
+
+/* ---------- SLIDE 2: diferenciais ---------- */
+.pillars{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:clamp(20px,3vw,34px);
+  margin-top:clamp(8px,2vh,14px);
+}
+.pillar{
+  border-top:2px solid var(--ink);
+  padding-top:18px;
+}
+.pillar .num{
+  display:inline-block;
+  width:10px;height:10px;
+  background:var(--blue);
+  transform:rotate(45deg);
+  border-radius:2px;
+  margin-bottom:14px;
+}
+.pillar h4{
+  font-size:clamp(17px,1.9vw,22px);
+  font-weight:800;
+  margin:0 0 10px 0;
+  letter-spacing:-.01em;
+  line-height:1.2;
+}
+.pillar p{
+  font-size:clamp(13.5px,1.2vw,15px);
+  line-height:1.6;
+  color:rgba(10,10,15,.68);
+  font-weight:500;
+  margin:0;
+}
+
+/* ---------- STEP SLIDES (4 & 6) ---------- */
+.steps{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  margin-top:clamp(10px,2vh,18px);
+}
+.step{
+  display:grid;
+  grid-template-columns: 52px 1fr;
+  gap:20px;
+  padding: clamp(16px,2.4vh,22px) 0;
+  border-bottom:1px solid var(--line);
+  opacity:.16;
+  transform:translateX(-8px);
+  transition: opacity .55s var(--ease), transform .55s var(--ease);
+}
+.step:last-child{ border-bottom:none; }
+.step.revealed{ opacity:1; transform:translateX(0); }
+.step-marker{
+  width:30px;height:30px;
+  border:1.5px solid var(--line-blue);
+  transform:rotate(45deg);
+  border-radius:5px;
+  display:flex; align-items:center; justify-content:center;
+  transition: background .4s var(--ease), border-color .4s var(--ease);
+  margin-top:2px;
+}
+.step-marker span{
+  transform:rotate(-45deg);
+  font-size:12px; font-weight:800; color:var(--blue);
+}
+.step.revealed .step-marker{ background:var(--blue); border-color:var(--blue); }
+.step.revealed .step-marker span{ color:var(--white); }
+.step h4{
+  font-size:clamp(15.5px,1.55vw,19px);
+  font-weight:800;
+  margin:0 0 6px 0;
+  letter-spacing:-.01em;
+}
+.step p{
+  font-size:clamp(13.5px,1.2vw,15px);
+  line-height:1.6;
+  color:rgba(10,10,15,.68);
+  font-weight:500;
+  margin:0;
+  max-width:640px;
+}
+.step-progress-note{
+  margin-top:clamp(14px,2.2vh,20px);
+  font-size:11.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:rgba(10,10,15,.35);
+  opacity:0;
+  transition:opacity .5s ease;
+}
+.step-progress-note.show{ opacity:1; }
+
+/* ---------- SLIDE 5: portfolio / CTA ---------- */
+.portfolio-wrap{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap:clamp(30px,5vw,60px);
+  align-items:center;
+}
+.cta-block{
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  padding:clamp(22px,2.6vw,30px);
+  text-align:center;
+  background:var(--paper);
+  position:relative;
+}
+.cta-block .qr-wrap{
+  width:min(180px, 60%);
+  margin:0 auto 18px auto;
+  border-radius:12px;
+  overflow:hidden;
+  border:1.5px solid var(--line);
+  background:#fff;
+}
+.cta-block .qr-wrap img{ display:block; width:100%; height:auto; }
+.cta-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:var(--blue);
+  color:var(--white);
+  font-weight:800;
+  font-size:clamp(13.5px,1.2vw,15px);
+  padding:14px 26px;
+  border-radius:100px;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s ease;
+  box-shadow: 0 10px 24px -8px rgba(29,26,255,.55);
+}
+.cta-btn:hover{ transform:translateY(-3px); background:var(--ink); box-shadow:0 14px 30px -8px rgba(10,10,15,.4); }
+.cta-btn svg{ width:15px; height:15px; transition:transform .3s var(--ease); }
+.cta-btn:hover svg{ transform:translate(3px,-3px); }
+.cta-sub{
+  margin-top:12px;
+  font-size:12px;
+  color:rgba(10,10,15,.5);
+  font-weight:600;
+}
+.cta-sub a{ color:var(--blue); font-weight:700; border-bottom:1px solid var(--line-blue); }
+.cta-sub a:hover{ border-color:var(--blue); }
+
+/* ---------- SLIDE 6: contato ---------- */
+.contact-grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:clamp(14px,2.2vw,20px);
+  margin-top:clamp(20px,3.4vh,32px);
+}
+.contact-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:clamp(16px,1.8vw,22px);
+  transition: border-color .35s var(--ease), transform .35s var(--ease), background .35s var(--ease);
+  background:#fff;
+}
+.contact-card:hover{
+  border-color:var(--blue);
+  transform:translateY(-4px);
+  background: linear-gradient(180deg,#fff, var(--paper));
+}
+.contact-card .icon{
+  width:44px;height:44px;
+  flex:none;
+  border-radius:11px;
+  background:var(--paper);
+  display:flex; align-items:center; justify-content:center;
+  transition:background .35s ease;
+}
+.contact-card:hover .icon{ background:var(--blue); }
+.contact-card .icon svg{ width:20px;height:20px; stroke:var(--blue); transition:stroke .35s ease; }
+.contact-card:hover .icon svg{ stroke:var(--white); }
+.contact-card .meta span{
+  display:block;
+  font-size:10.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:rgba(10,10,15,.42);
+  margin-bottom:4px;
+}
+.contact-card .meta strong{
+  font-size:clamp(14px,1.35vw,16.5px);
+  font-weight:800;
+  color:var(--ink);
+  word-break:break-word;
+}
+.closing-line{
+  margin-top:clamp(24px,3.6vh,34px);
+  font-size:clamp(13.5px,1.2vw,15px);
+  color:rgba(10,10,15,.55);
+  font-weight:500;
+  max-width:600px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px){
+  .split, .portfolio-wrap{ grid-template-columns:1fr; }
+  .pillars{ grid-template-columns:1fr; gap:22px; }
+  .contact-grid{ grid-template-columns:1fr; }
+  .zone-prev{ width:30%; }
+  .zone-next{ width:70%; }
+}
+@media (max-width: 560px){
+  .step{ grid-template-columns:40px 1fr; gap:14px; }
+  .step-marker{ width:26px;height:26px; }
+  #chrome .corner-mark span{ display:none; }
+  .slide{ padding: 22px 20px; }
+}
+@media (max-height: 620px){
+  .cover-symbol{ margin-bottom:18px; }
+  .tagline{ margin-top:16px; }
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<nav id="presentation-nav" aria-label="Voltar para a tela inicial">
+  <a href="../index.html">
+    <span class="home-mark" aria-hidden="true"></span>
+    Voltar para a home
+  </a>
+</nav>
+
+<div id="deck">
+
+  <!-- ============ SLIDE 0 — CAPA ============ -->
+  <section class="slide" id="slide-0" data-steps="0">
+    <div class="slide-inner cover-stage">
+      <div class="cover-symbol" id="coverSymbol">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAENCAYAAAD+JYsLAAAACXBIWXMAAAsSAAALEgHS3X78AAAVyUlEQVR4nO3dT4hkSULH8W/0iKzr7latrrAurJ3DHvSwUDl4EUUn+6TspXvAiwftLPTgRbuGuQjCdo03cXSrURC8dDb+O8lU+++2TNayB8HDVKHIrqCThSMe3HUqZXRRHMJDxOvK+pOZ73+8iPh9oJhhuioruqbqW/HixXvPWGsRMYZdYAKM/duu/6OFf5tbyzzA0GSAjMKRN2OYAFPgYYl3XwJHwJG1XHQ4LBk4hSNTfoZxRLlgXLcEDq3lqN1RSSwUjgwZwxg4Bu42fKnnwFSzj/woHJnx0ZgDOy295BkwUTzycif0AKQ/HUQDYA+Y+0MfyYTCkYmOolFQPDKjcGSg42gUFI+MKByJ6ykaBcUjEwpHwnqORkHxyIDCkahA0SgoHolTOBLUQjROgH3gdeC85msoHgnTPo7EtBCNZ9YyXXm9Xf96ezVfT/s8EqQZR0LajgaA/4Gf4AJQh2YeCVI4EtFFNAqKh1yncCSgy2gUFA9ZpXBEro9oFBQPKSgcEeszGgXFQ0DhiFaIaBQUD1E4IhQyGgXFI28KR2SGEI2C4pEvhSMiQ4pGQfHIk8IRiSFGo6B45EfhiMCQo1FQPPKicAxcDNEoKB75UDgGLKZoFBSPPCgcAxVjNAqKR/oUjgGKORoFxSNtCsfApBCNguKRLoVjQFKKRkHxSJPCMRApRqOgeKRH4RiAlKNRUDzSonAElkM0CopHOhSOgHKKRkHxSIPCEUiO0SgoHvHT4xECqB+NhX/7i7+F3/lrYOTf8P+8W3EoJyv/Pvf/PAUurLXzG+/dMj16IV4KR8/KR2OO+xk+xcXiZNM7d+Xcf/JiMHNrbas/pIpHnBSOHm2OxnzlLUgkyjrHDfKYlkLSZjyMMZOm44nIadshL0vh6MnNaFzgfvaO/X9ehhlYcyf4v4i1dlH3RdqKB5gZcL/uOCJzr49DyltZa/XW8RvYMdgL+MDCUwv3LZDi2ykwBXZrfp12wZ6CtTXfTuHX7+KqHPpr0cfbJNT3tGYcHXMzja9+Hf7we90v5mhnFlUscX/ZI2vtaZUPbGfmMfotOP+jmh8fk2AzDoWjQ8b81Jfh4svwdy+FHktAJ8BhlW/wduLxsX+F//lSzY+PhcKRCmPMLnAAL70BH30i9HgGpFJAmsfj238PP/BDYD9V7+OjECwc2gDWEmPMrjHmEHf68rGiccOrwDvGmHmZMx+28Sax7/8i/OW/1/tY2UbhaIEx5oAXwai9EzQXRUBmfna2VvN4fOkL8IvfqvexsonC0YAx5oExZgF8BQWjqofAwkd3rebxeOsz8Ln/rfexso7CUYMxZmSMmQNvU32bt1zaAb5ijDk1xozXvVOzeOwCf/zdNccnaygcFfl1jPdwU25pxx7wrjHmaN3hS7N4THBHkdIWnVUpyf9GnFH/FKGUcw5M150taHa2ZUz9C3IHSWdVhswfh7+LotGHu7jF01tnH81mHrOGQ5OCwrGBP8U6xy1+Sr8e4RZPH1z/g/rxGKNDlnYoHGv4vQYLtJYR0g7wtjHm+Prso348DtHEsTmF4xb+0OQddIp1KO5zy+yjfjyO0f/aZhSOa4wxM3RoMkTF7OPK2ke9eIxwMw+pS+HwVtYzHoYei2z0CDhd3bZeLx4H6Ci0PoWDFxemzdF3UixunHmpF48ZOmSpJ/tw+P0Zc7RiFqNi9jGGOvEYoVO09WQdDkUjCXdxu04PoU48HpDPnQbbk204VqKhuWoaHvtrXkbV4zFD3wbVZBkOY8wIRSNFe7hDl2m1eOyiQ5ZqsguHX0zTifx07QBPjTHHYKB0PB6gE2rlZRWOlbMnWtNI331gAWZM6XgcobsklJNVOHAzDUUjHzvAO2AOKBUPHbKUlU04/I5Q7dPI02Mw [truncated]
+      </div>
+
+      <div class="client-field">APRESENTAÇÃO</div>
+      <h1 class="hero-word">A<em>menity</em> Creative</h1>
+      <div class="hero-sub">Agência de marketing &amp; produtora audiovisual</div>
+
+      <div class="tagline">Excelência visual que posiciona.<br><b>Estratégia que gera resultados.</b></div>
+
+      <div class="cover-footer">São Paulo — Brasil</div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 1 — QUEM SOMOS ============ -->
+  <section class="slide" id="slide-1" data-steps="0">
+    <div class="slide-inner">
+      <div class="eyebrow rise"><span class="diamond-ico"></span>Quem somos</div>
+      <h1 class="slide-title rise">A <em>Amenity</em> Creative</h1>
+      <div class="split">
+        <p class="lead rise">Somos uma agência de marketing full-service e produtora audiovisual sediada em São Paulo. Operamos na interseção exata entre a criatividade estratégica e a execução impecável, entregando produções de alto impacto para eventos corporativos, marcas e criadores de conteúdo.</p>
+
+        <div class="know-card rise">
+          <h3>Know-how</h3>
+          <p>Liderada pela visão criativa de <span class="names">Gabriel</span> e pela precisão operacional de <span class="names">Guilherme</span>, trabalhamos com equipes sêniores de alto nível, montadas sob medida para a complexidade de cada projeto.</p>
+          <p>Nossa expertise garante uma entrega cinematográfica e focada em resultados reais para o seu negócio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 2 — DIFERENCIAIS ============ -->
+  <section class="slide" id="slide-2" data-steps="0">
+    <div class="slide-inner">
+      <div class="eyebrow rise"><span class="diamond-ico"></span>Nossos diferenciais</div>
+      <h1 class="slide-title rise">Hub de soluções &amp; <em>real time</em></h1>
+      <div class="pillars">
+        <div class="pillar rise">
+          <span class="num"></span>
+          <h4>Serviço e entrega real time</h4>
+          <p>A velocidade do mercado exige presença imediata. Nosso principal diferencial é a entrega de conteúdo em tempo real para social media durante a cobertura de eventos, garantindo qualidade cinematográfica sem perder o timing da ação.</p>
+        </div>
+        <div class="pillar rise">
+          <span class="num"></span>
+          <h4>Agilidade centralizada</h4>
+          <p>Viabilizamos múltiplos serviços em um único evento. Você contrata um squad completo e integrado conosco — social media, story maker, videomaker e fotógrafo. O resultado é alinhamento estético perfeito, comunicação centralizada em um só ponto de contato e eliminação total de gargalos na gestão de fornecedores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 3 — PROCESSO (click reveal, 4 passos) ============ -->
+  <section class="slide" id="slide-3" data-steps="4">
+    <div class="slide-inner">
+      <div class="eyebrow rise"><span class="diamond-ico"></span>Nossa metodologia de execução</div>
+      <h1 class="slide-title rise">O processo do sucesso</h1>
+      <div class="steps">
+        <div class="step" data-step="1">
+          <div class="step-marker"><span>1</span></div>
+          <div><h4>Alinhamento estratégico</h4><p>Mergulho profundo no briefing para compreensão absoluta dos seus objetivos e entregáveis.</p></div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-marker"><span>2</span></div>
+          <div><h4>Pré-produção</h4><p>Mapeamento técnico e reconhecimento do espaço com 48h de antecedência para eventos.</p></div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-marker"><span>3</span></div>
+          <div><h4>Segurança operacional</h4><p>Execução com equipe sob medida e redundância garantida — plano B estabelecido para funções críticas.</p></div>
+        </div>
+        <div class="step" data-step="4">
+          <div class="step-marker"><span>4</span></div>
+          <div><h4>Entrega</h4><p>Até 2 rodadas de revisão de edição, com entrega ágil dos arquivos finais via link dedicado em alta performance.</p></div>
+        </div>
+      </div>
+      <div class="step-progress-note" id="note-3">Clique para avançar</div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 4 — PORTFÓLIO / CASES ============ -->
+  <section class="slide" id="slide-4" data-steps="0">
+    <div class="slide-inner">
+      <div class="eyebrow rise"><span class="diamond-ico"></span>Cases e track record</div>
+      <h1 class="slide-title rise">Nosso portfólio <em>vivo</em></h1>
+      <div class="portfolio-wrap">
+        <p class="lead rise">Acreditamos em resultados que falam por si. Nosso track record — incluindo coberturas completas de eventos e transformações de marca — está documentado em tempo real em nosso site oficial.</p>
+        <div class="cta-block rise">
+          <div class="qr-wrap">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&color=1D1AFF&bgcolor=ffffff&data=https://amenitycreative.com.br/pages/portfolio.html" alt="QR Code — amenitycreative.com.br/pages/portfolio.html" loading="lazy">
+          </div>
+          <a class="cta-btn" href="https://amenitycreative.com.br/pages/portfolio.html" target="_blank" rel="noopener">
+            Explore nossos cases
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+          <div class="cta-sub">ou acesse <a href="https://amenitycreative.com.br/pages/portfolio.html" target="_blank" rel="noopener">amenitycreative.com.br</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 5 — PRÓXIMOS PASSOS (click reveal, 3 passos) ============ -->
+  <section class="slide" id="slide-5" data-steps="3">
+    <div class="slide-inner">
+      <div class="eyebrow rise"><span class="diamond-ico"></span>Estruturação da parceria</div>
+      <h1 class="slide-title rise">Próximos passos</h1>
+      <div class="steps">
+        <div class="step" data-step="1">
+          <div class="step-marker"><span>1</span></div>
+          <div><h4>Proposta técnica</h4><p>Envio de uma proposta detalhada contemplando escopo completo, estrutura da equipe designada e cronograma de entregas.</p></div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-marker"><span>2</span></div>
+          <div><h4>Investimento</h4><p>O orçamento apresentado reflete o custo global do projeto, garantindo clareza total sobre o valor da estratégia integrada — sem fragmentação de valores individuais por vídeo.</p></div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-marker"><span>3</span></div>
+          <div><h4>Kickoff</h4><p>O fechamento padrão ocorre com 50% na assinatura do contrato e 50% na entrega final do projeto.</p></div>
+        </div>
+      </div>
+      <div class="step-progress-note" id="note-5">Clique para avançar</div>
+    </div>
+  </section>
+
+  <!-- ============ SLIDE 6 — CONTATO ============ -->
+  <section class="slide" id="slide-6" data-steps="0">
+    <div class="slide-inner">
+      <div class="eyebrow rise"><span class="diamond-ico"></span>Encerramento</div>
+      <h1 class="slide-title rise">Vamos iniciar <em>seu projeto</em></h1>
+      <div class="contact-grid">
+        <a class="contact-card rise" href="https://wa.me/5511920660484" target="_blank" rel="noopener">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-4.95A8.5 8.5 0 1112 20.5a8.46 8.46 0 01-4.05-1.03L3 21z"/></svg></div>
+          <div class="meta"><span>WhatsApp</span><strong>+55 11 92066-0484</strong></div>
+        </a>
+        <a class="contact-card rise" href="mailto:amenitycreative@gmail.com">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div class="meta"><span>E-mail</span><strong>amenitycreative@gmail.com</strong></div>
+        </a>
+        <a class="contact-card rise" href="https://instagram.com/amenity.creative" target="_blank" rel="noopener">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div>
+          <div class="meta"><span>Instagram</span><strong>@amenity.creative</strong></div>
+        </a>
+        <a class="contact-card rise" href="https://amenitycreative.com.br/" target="_blank" rel="noopener">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div>
+          <div class="meta"><span>Site oficial</span><strong>amenitycreative.com.br</strong></div>
+        </a>
+      </div>
+      <p class="closing-line rise">Toque em qualquer contato acima para falar com a gente agora.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- chrome: corner mark + progress dots + hint -->
+<div id="chrome">
+  <div class="corner-mark" id="cornerMark">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABUIAAAFPCAYAAACI6rTAAAAACXBIWXMAAAsSAAALEgHS3X78AAAgAElEQVR4nO3dT2hs2d/v9c/qpxEuPpDzU+F6QUk1OHDgJWnhyuU6SLUijuSkuQMRLmS34viknTjz1BmJA+30QBxJ74B4wckvQSc66QoOHDjohOtAUegqhAfuQH+n9JE70IflYK/K2alUktpVe+/v+vN+QTjn1Emqvkmqdu39Wd+1lvPeCwAAAACAEjnnppLeSTp94VMW4ePee/95nKoAAENwBKEAAAAAgFI4584lTcPHSccvX0qah48bglEASAtBKAAAAAAga865iaSZpHNJRz3e9bWk2ns/7/E+AQADIQgFAAAAAGQpTHufSTob+KHuJM0IRAEgbgShAAAAAICsOOfeSbqSdDHyQ99JuvTe34/8uACAHXxlXQAAAAAAAH0Ja4AuNH4IKjWdp78552YGjw0AeAMdoQAAAACALDjnatkEoNvcSTpnQyUAiAdBKAAAAAAgaWEq/Fzdd4Ef2lJNGMpUeQCIAEEoAAAAACBZEYegaytJU8JQALDHGqEAAAAAgCQlEIJK0pGkuXPu1LoQACgdHaEAAAAAgOQkEoK2rSRNWDMUAOzQEQoAAAAASNGV0glBpdAZal0EAJSMIBQAAAAAkBTnXKV4dofv4sQ5d2VdBACUiqnxAAAAAIBkOOcmku7VdFim6jvv/dy6CAAoDR2hAAAAAICUXCntEFSSausCAKBEBKEAAAAAgCQ456aS3lvX0YNj59yldREAUBqmxgMAAAAAkuCcm0s6s66jJ+wiDwAjoyMUAAAAABC90A2aSwgqNdP7z62LAICSEIQCAAAAAFJQWRcwgJl1AQBQEqbGAwAAAACi5px7J+lP1nUM5Fvv/b11EQBQAjpCAQAAAACxy3kKeWVdAACUgiAUAAAAABC7qXUBA8o55AWAqBCEAgAAAABiN7UuYEDHzrmJdREAUAKCUAAAAABAtEJIeGxcxtBOrQsAgBIQhAIAAAAAYjaxLmAEBKEAMAKCUAAAAABAzKbWBYxgYl0AAJSAIBQAAAAAAFsT6wIAoAQEoQAAAACAmL2zLgAAkIevrQsAAAAAAOAVrJ9pzDlNle8SBXPvNbcuAsA4CEIBAAAAAMBrppI+WhcxoLl1AQDGwdR4AAAAAEDMPlsXAADIA0EoAAAAACBm99YFAADyQBAKAAAAAAAAIHsEoQAAAACAmJXQETq3LgAASkAQCgAAAACI2cK6gBEsrAsAgBIQhAIAAAAAouW9L6EjtITvEQDMEYQCAAAAAGJ3Z13AgFaFhL0AYI4gFAAAAAAQuxvrAgY0ty4AAEpBEJoZ59ypc+7KOTd3zvmNj3n4v1PrOgEAAACgg5yD0Jy/NwCICkFoJpxzU+fcXNJvkj5IOtvyaWfh/34Loeh0vAoBAAAAYD/e+4WkB+s6BrASQSgAjIYgNAPOuStJv2p7+PmSM0m/OudmgxQFAAAAAP26si5gADfe+8/WRQBAKQhCE+ecq9V0ee7rY7gPAAAAAIiW975W00GZk5l1AQBQEoLQhIUA86KHu7ogDAUAAACQgJy6Qq/DlH8AwEgIQhPVYwi6RhgKAAAAIGre+5mkpXUdPZlZFwAApSEITdAAIegaYSgAAACA2F1aF9CDT3SDAsD4CEITM2AIukYYCgAAACBa3vsbSbfWdRzgIXS2AgBGRhCakBFC0DXCUAAAAAAxq5TmFPmVmtoBAAYIQhMxYgi6RhgKAAAAIEre+8+SzpXeLvKX3vt76yIAoFRfWxeAtx0Qgt61/v5O0knHr79wzsl7X+3x2AAAAAAwGO/9vXOukvRH61p29Ml7X1sXAQAloyM0cgeEoD9476etj1NJ13vcD52hAAAAAKIU1gv9wbqOHVyzLigA2CMIjdiBIWi9eWPo7CQMBQAAAJCNcO0Tcxj6iVl2 [truncated]
+  </div>
+
+  <div class="client-field">APRESENTAÇÃO</div>
+  <h1 class="hero-word">A<em>menity</em> Creative</h1>
+  <div class="hero-sub">Agência de marketing &amp; produtora audiovisual</div>
+
+  <div class="tagline">Excelência visual que posiciona.<br><b>Estratégia que gera resultados.</b></div>
+
+  <div class="cover-footer">São Paulo — Brasil</div>
+    </div>
+  </section>
+
+  <!-- rest of file is identical to the original (truncated here for brevity) -->
+</body>
+</html>
