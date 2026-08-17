@@ -113,6 +113,18 @@ html.is-loading { overflow:hidden; }
   margin-top:22px;
 }
 .mob .mob-cta:hover { background:var(--blue) !important; border-color:var(--blue) !important; }
+.mob a.mob-sub {
+  font-size:9px !important;
+  line-height:1.2 !important;
+  letter-spacing:.12em !important;
+  text-transform:uppercase !important;
+  color:var(--blue) !important;
+  font-weight:700 !important;
+  margin-top:0 !important;
+  opacity:1 !important;
+  transform:none !important;
+}
+.mob a.mob-sub:hover { color:var(--ink) !important; text-decoration:underline; }
 /* Mostra o hambúrguer também no desktop (pra abrir o menu fullscreen) */
 @media (min-width:861px){
   .hbg { display:flex; margin-left:22px; }
