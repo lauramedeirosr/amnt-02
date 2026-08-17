@@ -542,9 +542,14 @@ body.menu-open .hbg span { background:#fff !important; }
 .phrase-photos .pp-img { display:inline-block; vertical-align:middle; margin:0 6px; }
 .phrase-photos .pp-img img {
   height:clamp(42px,6vw,72px); width:clamp(88px,12vw,150px);
-  object-fit:cover; object-position:center 28%; border-radius:12px; display:block;
+  object-fit:cover; object-position:center 38%; border-radius:12px; display:block;
   box-shadow:0 14px 30px rgba(0,0,0,.12);
 }
+/* enquadramento individual por foto — centraliza o foco de cada imagem */
+.phrase-photos .pp-img img[src*="conf3d-02"]  { object-position:center 40%; }
+.phrase-photos .pp-img img[src*="cadu03"]     { object-position:center 47%; }
+.phrase-photos .pp-img img[src*="cecilia-03"] { object-position:center 36%; }
+.phrase-photos .pp-img img[src*="andrept-02"] { object-position:center 32%; }
 
 /* fluxo do método conectado por linha */
 .method-flow { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; position:relative; }
@@ -563,9 +568,13 @@ body.menu-open .hbg span { background:#fff !important; }
   width:100%; height:200px; border-radius:18px; overflow:hidden; margin-bottom:20px;
 }
 .mflow-photo img {
-  width:100%; height:100%; object-fit:cover; object-position:center 28%;
+  width:100%; height:100%; object-fit:cover; object-position:center 38%;
   transition:transform .6s cubic-bezier(.16,1,.3,1);
 }
+/* enquadramento individual por foto */
+.mflow-photo img[src*="conf3d-04"] { object-position:center 30%; }
+.mflow-photo img[src*="cecilia-05"]{ object-position:center 36%; }
+.mflow-photo img[src*="andrept-01"]{ object-position:center 48%; }
 .mflow-step:hover .mflow-photo img { transform:scale(1.06); }
 .mflow-step h3 { font-size:clamp(19px,2.2vw,24px); margin-bottom:8px; }
 .mflow-step p  { font-size:14px; color:var(--muted); line-height:1.6; }
